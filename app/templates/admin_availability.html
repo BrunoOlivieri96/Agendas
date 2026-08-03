@@ -1,0 +1,44 @@
+{% extends "admin_base.html" %}
+{% block title %}Disponibilidad{% endblock %}
+{% block admin_content %}
+<h1 class="text-xl font-bold mb-4">Disponibilidad semanal</h1>
+<form method="post" action="/admin/disponibilidad" class="space-y-6">
+  <div class="grid gap-3">
+    {% for day in days %}
+    <div class="bg-white border border-gray-200 rounded-lg p-4">
+      <div class="font-semibold mb-2">{{ day.name }}</div>
+      <div class="grid grid-cols-2 gap-2 mb-2">
+        <input type="time" name="d{{ day.weekday }}_r1_start" value="{{ day.range1.start_time if day.range1 else '' }}"
+               class="rounded-lg border border-gray-300 px-2 py-2">
+        <input type="time" name="d{{ day.weekday }}_r1_end" value="{{ day.range1.end_time if day.range1 else '' }}"
+               class="rounded-lg border border-gray-300 px-2 py-2">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="time" name="d{{ day.weekday }}_r2_start" value="{{ day.range2.start_time if day.range2 else '' }}"
+               class="rounded-lg border border-gray-300 px-2 py-2">
+        <input type="time" name="d{{ day.weekday }}_r2_end" value="{{ day.range2.end_time if day.range2 else '' }}"
+               class="rounded-lg border border-gray-300 px-2 py-2">
+      </div>
+      <p class="text-xs text-gray-400 mt-1">
+        Dejá vacío el segundo rango si no hay turno partido. Dejá los dos vacíos para cerrar este día.
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-4 grid grid-cols-2 gap-3">
+    <div>
+      <label class="block text-sm font-medium mb-1">Duración del turno (min)</label>
+      <input type="number" name="slot_duration_minutes" min="5" step="5" value="{{ setting.slot_duration_minutes }}"
+             class="w-full rounded-lg border border-gray-300 px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Buffer entre turnos (min)</label>
+      <input type="number" name="buffer_minutes" min="0" step="5" value="{{ setting.buffer_minutes }}"
+             class="w-full rounded-lg border border-gray-300 px-3 py-2">
+    </div>
+  </div>
+
+  <button type="submit" class="w-full rounded-lg bg-gray-900 text-white font-semibold py-3">Guardar</button>
+</form>
+{% endblock %}

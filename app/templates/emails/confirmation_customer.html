@@ -1,0 +1,11 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+  <h2 style="color: #111827;">¡Turno confirmado!</h2>
+  <p>Hola {{ customer_name }},</p>
+  <p>Tu turno con <strong>{{ barber_name }}</strong> quedó reservado para:</p>
+  <p style="font-size: 18px; font-weight: bold; background: #f3f4f6; padding: 12px 16px; border-radius: 8px;">
+    {{ when_label }}
+  </p>
+  <p>Si necesitás cancelarlo, podés hacerlo desde este link:</p>
+  <p><a href="{{ cancel_url }}" style="color: #111827; text-decoration: underline;">Cancelar mi turno</a></p>
+  <p style="color: #6b7280; font-size: 13px;">Si no reservaste este turno, podés ignorar este mensaje.</p>
+</div>

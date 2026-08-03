@@ -1,0 +1,45 @@
+{% extends "admin_base.html" %}
+{% block title %}Días bloqueados{% endblock %}
+{% block admin_content %}
+<h1 class="text-xl font-bold mb-4">Días bloqueados</h1>
+
+<form method="post" action="/admin/bloqueos" class="bg-white border border-gray-200 rounded-lg p-4 mb-6 space-y-3"
+      onsubmit="return !document.getElementById('apply_to_all').checked || confirm('¿Cerrar el local completo (los 3 barberos) en este rango de fechas?');">
+  <div class="grid grid-cols-2 gap-2">
+    <div>
+      <label class="block text-sm font-medium mb-1">Desde</label>
+      <input type="date" name="date_from" required class="w-full rounded-lg border border-gray-300 px-3 py-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Hasta (opcional)</label>
+      <input type="date" name="date_to" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Motivo (opcional)</label>
+    <input type="text" name="reason" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+  </div>
+  <label class="flex items-center gap-2 text-sm">
+    <input type="checkbox" id="apply_to_all" name="apply_to_all" value="1" class="rounded border-gray-300">
+    Cerrar el local para los 3 barberos (no solo para mí)
+  </label>
+  <button type="submit" class="w-full rounded-lg bg-gray-900 text-white font-semibold py-2">Agregar</button>
+</form>
+
+{% if not blocked_dates %}
+<p class="text-gray-500">No hay días bloqueados próximos.</p>
+{% endif %}
+<div class="space-y-2">
+  {% for b in blocked_dates %}
+  <div class="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-4 py-3">
+    <div>
+      <div class="font-semibold">{{ b.date.strftime('%d/%m/%Y') }}</div>
+      {% if b.reason %}<div class="text-sm text-gray-500">{{ b.reason }}</div>{% endif %}
+    </div>
+    <form method="post" action="/admin/bloqueos/{{ b.id }}/eliminar" onsubmit="return confirm('¿Quitar este bloqueo?');">
+      <button type="submit" class="text-gray-900 text-sm font-medium underline hover:no-underline">Quitar</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

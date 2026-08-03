@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/internal/send-reminders",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

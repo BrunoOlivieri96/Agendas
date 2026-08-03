@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen">
+  <nav class="bg-gray-900 text-white">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <span class="font-semibold">{{ barber.name if barber else "Panel barbero" }}</span>
+      <form method="post" action="/admin/logout">
+        <button type="submit" class="text-sm text-gray-300 hover:text-white">Salir</button>
+      </form>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 flex gap-4 text-sm border-t border-gray-800 py-2 overflow-x-auto">
+      <a href="/admin" class="hover:underline whitespace-nowrap">Turnos</a>
+      <a href="/admin/turnos/nuevo" class="hover:underline whitespace-nowrap">+ Nuevo turno</a>
+      <a href="/admin/disponibilidad" class="hover:underline whitespace-nowrap">Disponibilidad</a>
+      <a href="/admin/bloqueos" class="hover:underline whitespace-nowrap">Días bloqueados</a>
+    </div>
+  </nav>
+  <div class="max-w-3xl mx-auto px-4 py-6">
+    {% block admin_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

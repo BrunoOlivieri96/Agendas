@@ -1,0 +1,20 @@
+<div>
+  <label class="block text-sm font-medium mb-1" for="date">Día</label>
+  <input type="date" id="date" name="date" required
+         min="{{ today }}" max="{{ max_date }}" value="{{ today }}"
+         class="w-full rounded-lg border border-gray-300 px-3 py-3">
+</div>
+
+<div>
+  <div class="flex items-center justify-between mb-2">
+    <label class="block text-sm font-medium">Horario</label>
+    <div class="flex items-center gap-3 text-xs text-gray-500">
+      <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm bg-white border border-gray-900"></span> Libre</span>
+      <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-sm bg-gray-100 border border-gray-200"></span> Ocupado</span>
+    </div>
+  </div>
+  <div id="slots" class="grid grid-cols-3 gap-2" data-barber-slug="{{ barber_slug }}">
+    <p class="col-span-3 text-sm text-gray-500">Cargando horarios...</p>
+  </div>
+  <input type="hidden" id="start_time" name="start_time" required>
+</div>

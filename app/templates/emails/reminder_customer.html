@@ -1,0 +1,10 @@
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; color: #1f2937;">
+  <h2 style="color: #111827;">Te esperamos mañana</h2>
+  <p>Hola {{ customer_name }},</p>
+  <p>Te recordamos tu turno con <strong>{{ barber_name }}</strong>:</p>
+  <p style="font-size: 18px; font-weight: bold; background: #f3f4f6; padding: 12px 16px; border-radius: 8px;">
+    {{ when_label }}
+  </p>
+  <p>Si no podés venir, cancelalo con tiempo para que ese horario quede libre para otro cliente:</p>
+  <p><a href="{{ cancel_url }}" style="color: #111827; text-decoration: underline;">Cancelar mi turno</a></p>
+</div>

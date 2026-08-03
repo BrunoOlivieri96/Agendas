@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Reservar con {{ barber.name }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-6">
+  <a href="/" class="text-sm text-gray-500 hover:text-gray-900">← Elegir otro barbero</a>
+  <h1 class="text-2xl font-bold mb-1 mt-2">Reservá con {{ barber.name }}</h1>
+  <p class="text-gray-600 mb-6">Elegí un día y un horario disponible.</p>
+
+  {% if error %}
+  <div class="mb-4 rounded-lg bg-white text-gray-900 font-medium border-2 border-gray-900 px-4 py-3 text-sm">⚠ {{ error }}</div>
+  {% endif %}
+
+  <form id="booking-form" method="post" action="/reservar/{{ barber.slug }}" class="space-y-5">
+    {% with barber_slug = barber.slug %}
+      {% include "_slot_picker_fields.html" %}
+    {% endwith %}
+
+    <div id="contact-fields" class="space-y-4 hidden">
+      <div>
+        <label class="block text-sm font-medium mb-1" for="customer_name">Nombre</label>
+        <input type="text" id="customer_name" name="customer_name" required
+               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1" for="customer_email">Email</label>
+        <input type="email" id="customer_email" name="customer_email" required
+               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1" for="customer_phone">Teléfono</label>
+        <input type="tel" id="customer_phone" name="customer_phone" required
+               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+      </div>
+      <button type="submit"
+              class="w-full rounded-lg bg-gray-900 text-white font-semibold py-3 active:bg-gray-700">
+        Confirmar turno
+      </button>
+    </div>
+  </form>
+
+  <p class="text-xs text-gray-500 text-center mt-4">
+    Ante cualquier consulta, comunicate al {{ contact_phone }}.
+  </p>
+</div>
+{% include "_public_footer.html" %}
+<script src="/static/app.js"></script>
+{% endblock %}

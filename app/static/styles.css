@@ -1,0 +1,4 @@
+/* Evita el zoom automático de iOS al enfocar inputs (requiere font-size >= 16px) */
+input, select, textarea, button {
+  font-size: 16px;
+}
