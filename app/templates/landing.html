@@ -1,16 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Odissea Barber Studio — Reservar turno{% endblock %}
 {% block content %}
-<div class="max-w-md mx-auto px-4 py-8">
-  <h1 class="text-2xl font-bold mb-1 text-center">¿Con quién querés cortarte?</h1>
-  <p class="text-gray-600 mb-6 text-center">Elegí tu barbero para ver sus horarios disponibles.</p>
+{% include "_brand_header.html" %}
+<div class="max-w-md mx-auto px-4 pt-0 pb-8">
+  <h1 class="text-2xl font-bold mb-1 text-center">¿Quién se hace cargo del look?</h1>
+  <p class="text-gray-400 mb-6 text-center">Tranqui, los tres saben lo que hacen. Elegí y mirá sus horarios.</p>
 
   <div class="space-y-3">
     {% for barber in barbers %}
     <a href="/reservar/{{ barber.slug }}"
-       class="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-5 py-4 hover:border-gray-900 transition-colors">
+       class="barber-btn flex items-center justify-between rounded-lg px-5 py-4">
       <span class="text-lg font-semibold">{{ barber.name }}</span>
-      <span class="text-gray-400">→</span>
+      <span class="opacity-60">→</span>
     </a>
     {% endfor %}
   </div>

@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Reservar con {{ barber.name }}{% endblock %}
 {% block content %}
+{% include "_brand_header.html" %}
 <div class="max-w-md mx-auto px-4 py-6">
-  <a href="/" class="text-sm text-gray-500 hover:text-gray-900">← Elegir otro barbero</a>
+  <a href="/" class="inline-flex items-center gap-1 text-sm font-medium border border-gray-700 rounded-lg px-3 py-2 text-gray-300 hover:text-white hover:border-white transition-colors">← Volver</a>
   <h1 class="text-2xl font-bold mb-1 mt-2">Reservá con {{ barber.name }}</h1>
-  <p class="text-gray-600 mb-6">Elegí un día y un horario disponible.</p>
+  <p class="text-gray-400 mb-6">Elegí un día y un horario disponible.</p>
 
   {% if error %}
-  <div class="mb-4 rounded-lg bg-white text-gray-900 font-medium border-2 border-gray-900 px-4 py-3 text-sm">⚠ {{ error }}</div>
+  <div class="mb-4 rounded-lg bg-black text-white font-medium border-2 border-white px-4 py-3 text-sm">⚠ {{ error }}</div>
   {% endif %}
 
   <form id="booking-form" method="post" action="/reservar/{{ barber.slug }}" class="space-y-5">
@@ -19,20 +20,20 @@
       <div>
         <label class="block text-sm font-medium mb-1" for="customer_name">Nombre</label>
         <input type="text" id="customer_name" name="customer_name" required
-               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+               class="w-full rounded-lg border border-gray-700 bg-black text-white px-3 py-3">
       </div>
       <div>
         <label class="block text-sm font-medium mb-1" for="customer_email">Email</label>
         <input type="email" id="customer_email" name="customer_email" required
-               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+               class="w-full rounded-lg border border-gray-700 bg-black text-white px-3 py-3">
       </div>
       <div>
         <label class="block text-sm font-medium mb-1" for="customer_phone">Teléfono</label>
         <input type="tel" id="customer_phone" name="customer_phone" required
-               class="w-full rounded-lg border border-gray-300 px-3 py-3">
+               class="w-full rounded-lg border border-gray-700 bg-black text-white px-3 py-3">
       </div>
       <button type="submit"
-              class="w-full rounded-lg bg-gray-900 text-white font-semibold py-3 active:bg-gray-700">
+              class="w-full rounded-lg bg-white text-black font-semibold py-3 active:bg-gray-300">
         Confirmar turno
       </button>
     </div>

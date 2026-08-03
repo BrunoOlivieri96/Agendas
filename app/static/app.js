@@ -12,15 +12,15 @@
 
     if (!slots.length) {
       const p = document.createElement("p");
-      p.className = "col-span-3 text-sm text-gray-500";
+      p.className = "col-span-3 text-sm text-gray-400";
       p.textContent = "No hay horarios disponibles ese día.";
       slotsContainer.appendChild(p);
       return;
     }
 
-    const AVAILABLE_CLASSES = ["border-gray-900", "bg-white", "text-gray-900", "hover:bg-gray-900", "hover:text-white"];
-    const UNAVAILABLE_CLASSES = ["border-gray-200", "bg-gray-100", "text-gray-400", "cursor-not-allowed", "line-through"];
-    const SELECTED_CLASSES = ["bg-gray-900", "text-white", "border-gray-900"];
+    const AVAILABLE_CLASSES = ["border-white", "bg-black", "text-white", "hover:bg-white", "hover:text-black"];
+    const UNAVAILABLE_CLASSES = ["border-gray-700", "bg-gray-900", "text-gray-600", "cursor-not-allowed", "line-through"];
+    const SELECTED_CLASSES = ["bg-white", "text-black", "border-white"];
 
     slots.forEach((slot) => {
       const btn = document.createElement("button");
@@ -52,7 +52,7 @@
 
   async function loadSlots() {
     if (!dateInput.value) return;
-    slotsContainer.innerHTML = '<p class="col-span-3 text-sm text-gray-500">Cargando horarios...</p>';
+    slotsContainer.innerHTML = '<p class="col-span-3 text-sm text-gray-400">Cargando horarios...</p>';
     contactFields.classList.add("hidden");
     startTimeInput.value = "";
     try {
@@ -61,7 +61,7 @@
       renderSlots(data.slots || []);
     } catch (err) {
       slotsContainer.innerHTML =
-        '<p class="col-span-3 text-sm font-semibold text-gray-900">⚠ No pudimos cargar los horarios. Probá de nuevo.</p>';
+        '<p class="col-span-3 text-sm font-semibold text-white">⚠ No pudimos cargar los horarios. Probá de nuevo.</p>';
     }
   }
 

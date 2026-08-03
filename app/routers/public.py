@@ -18,6 +18,8 @@ router = APIRouter()
 
 BOOKING_HORIZON_DAYS = 30
 
+BARBER_ORDER = ["brandon", "juanma", "agustin"]
+
 
 def _get_barber_or_404(db: Session, barber_slug: str) -> models.Barber:
     barber = db.query(models.Barber).filter(models.Barber.slug == barber_slug).first()
@@ -43,7 +45,8 @@ def _booking_page_context(request: Request, barber: models.Barber, *, error: str
 
 @router.get("/", response_class=HTMLResponse)
 def landing_page(request: Request, db: Session = Depends(get_db)):
-    barbers = db.query(models.Barber).order_by(models.Barber.name).all()
+    barbers = db.query(models.Barber).all()
+    barbers.sort(key=lambda b: BARBER_ORDER.index(b.slug) if b.slug in BARBER_ORDER else len(BARBER_ORDER))
     return templates.TemplateResponse(
         "landing.html", {"request": request, "barbers": barbers, "instagram_url": settings.instagram_url}
     )

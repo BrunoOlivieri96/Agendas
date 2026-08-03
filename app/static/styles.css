@@ -2,3 +2,44 @@
 input, select, textarea, button {
   font-size: 16px;
 }
+
+/* Para que los selectores nativos de fecha/hora (y sus iconos) se vean bien sobre fondo negro */
+:root {
+  color-scheme: dark;
+}
+
+/* Botón de barbero: barrido de relleno negro de izquierda a derecha en hover */
+.barber-btn {
+  position: relative;
+  overflow: hidden;
+  background: #f7f6f2;
+  color: #111110;
+  border: 1px solid #111110;
+  transition: color 0.3s ease 0.05s;
+}
+.barber-btn span {
+  position: relative;
+  z-index: 1;
+}
+.barber-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #111110;
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.barber-btn:hover {
+  color: #f7f6f2;
+}
+.barber-btn:hover::before {
+  transform: translateX(0);
+}
+.barber-btn:active {
+  transform: scale(0.98);
+}
+.barber-btn:focus-visible {
+  outline: 2px solid #111110;
+  outline-offset: 3px;
+}
