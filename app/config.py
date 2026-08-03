@@ -20,5 +20,11 @@ class Settings(BaseSettings):
     # "Authorization: Bearer <cron_secret>" en las invocaciones de cron.
     cron_secret: str = ""
 
+    # Credenciales OAuth de Google Cloud Console (Google Calendar API) para que
+    # cada barbero conecte su calendario personal. Vacío = la conexión queda
+    # deshabilitada (el botón "Conectar" avisa que falta configurar esto).
+    google_client_id: str = ""
+    google_client_secret: str = ""
+
 
 settings = Settings()

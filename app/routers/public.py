@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import booking_service, email_utils, models
+from app import booking_service, email_utils, google_calendar, models
 from app.availability import compute_all_slots
 from app.config import settings
 from app.deps import get_db
@@ -129,6 +129,11 @@ def create_booking(
         return _booking_page_context(request, barber, error="Ese horario se acaba de ocupar. Elegí otro.", status_code=409)
     db.refresh(appointment)
 
+    google_event_id = google_calendar.create_event(barber, appointment)
+    if google_event_id:
+        appointment.google_event_id = google_event_id
+        db.commit()
+
     when_label = format_when(appointment.start_time)
     cancel_url = f"{settings.base_url}/cancelar/{appointment.cancellation_token}"
 
@@ -179,6 +184,9 @@ def cancel_confirm(request: Request, token: str, db: Session = Depends(get_db)):
     appointment.cancelled_by = models.CancelledBy.CUSTOMER
     appointment.cancelled_at = now_local()
     db.commit()
+
+    if appointment.google_event_id:
+        google_calendar.delete_event(appointment.barber, appointment.google_event_id)
 
     email_utils.send_barber_cancel_notice(
         to=appointment.barber.email,

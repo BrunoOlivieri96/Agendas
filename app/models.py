@@ -44,6 +44,11 @@ class Barber(Base):
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+    # Google Calendar personal del barbero (opcional). Si es NULL, el barbero no
+    # conectó su calendario y la sincronización se saltea silenciosamente.
+    google_refresh_token: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    google_calendar_connected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
 
 class WeeklyAvailabilityRule(Base):
     """Una fila = un rango horario dentro de un día de semana, para un barbero puntual.
@@ -118,6 +123,10 @@ class Appointment(Base):
 
     # Se completa cuando se manda el recordatorio automático, para no reenviarlo.
     reminder_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    # Id del evento creado en el Google Calendar del barbero (si tiene uno conectado),
+    # para poder borrarlo si el turno se cancela.
+    google_event_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     # Identificador separado del id, no adivinable, para el link público de cancelación.
     cancellation_token: Mapped[str] = mapped_column(

@@ -7,7 +7,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import booking_service, email_utils, models, security
+from app import booking_service, email_utils, google_calendar, models, security
 from app.config import settings
 from app.deps import get_current_barber, get_db
 from app.schemas import ManualBookingCreate
@@ -131,6 +131,9 @@ def cancel_by_barber(
         appointment.cancelled_at = now_local()
         db.commit()
 
+        if appointment.google_event_id:
+            google_calendar.delete_event(barber, appointment.google_event_id)
+
         if appointment.customer_email:
             email_utils.send_customer_cancel_notice(
                 to=appointment.customer_email,
@@ -231,6 +234,11 @@ def new_appointment_submit(
         return templates.TemplateResponse("admin_new_appointment.html", context, status_code=409)
     db.refresh(appointment)
 
+    google_event_id = google_calendar.create_event(barber, appointment)
+    if google_event_id:
+        appointment.google_event_id = google_event_id
+        db.commit()
+
     if appointment.customer_email:
         when_label = format_when(appointment.start_time)
         cancel_url = f"{settings.base_url}/cancelar/{appointment.cancellation_token}"
@@ -276,7 +284,14 @@ def availability_page(
         )
 
     return templates.TemplateResponse(
-        "admin_availability.html", {"request": request, "days": days, "setting": setting, "barber": barber}
+        "admin_availability.html",
+        {
+            "request": request,
+            "days": days,
+            "setting": setting,
+            "barber": barber,
+            "google_configured": google_calendar.is_configured(),
+        },
     )
 
 
